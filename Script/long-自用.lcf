@@ -5,15 +5,16 @@
 #   蜂窝网络与其他 Wi-Fi 自动使用规则分流，无需再用「XX-常规策略」套娃包裹策略组。
 
 [General]
-ip-mode=ipv4-only
-ipv6-vif=off
+# 开启双栈并发（支持纯 IPv6 入口节点与 IPv6 优选节点）并按当前网络环境自动启用 TUN IPv6 防旁路泄露
+ip-mode=dual
+ipv6-vif=auto
 # 连接家庭 Wi-Fi（ZTE-5G）自动切换为直连模式，离开后自动恢复规则分流（需在 iOS 定位服务中给 Loon 开启「始终」权限）
 ssid-trigger="ZTE-5G":direct,"cellular":rule,"default":rule
 # 国内加密 DoH：国内 CDN 解析准确（直连 / GEOIP 判断都依赖它），且在大陆可稳定连接。
 # 走代理的域名由节点远端解析，不受此处影响。
 doh-server=https://dns.alidns.com/dns-query,https://doh.pub/dns-query
-# 劫持 App 硬编码的公共 DNS，统一交给 Loon 处理
-hijack-dns=8.8.8.8:53,8.8.4.4:53,1.1.1.1:53,1.0.0.1:53
+# 劫持所有硬编码的 IPv4/IPv6 53 端口明文 DNS，统一交给 Loon 处理
+hijack-dns=*:53
 # 以下域名返回真实 IP（局域网主机名、系统联网检测、QQ 快捷登录）
 real-ip=*.lan,*.local,*.home.arpa,captive.apple.com,*.msftconnecttest.com,*.msftncsi.com,localhost.ptlogin2.qq.com
 sni-sniffing=true
@@ -49,18 +50,18 @@ bypass-tun=10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192
 # 1. 各地区全部节点（排除 ❌ 提示节点）
 香港节点=NameRegex, FilterKey="^(?=.*((?i)香港|🇭🇰|(?<![a-z])HK[GT]?(?![a-z])|hong ?kong))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
 美国节点=NameRegex, FilterKey="^(?=.*((?i)美国|美西|美东|🇺🇸|🇺🇲|洛杉矶|圣何塞|圣荷西|旧金山|西雅图|芝加哥|纽约|硅谷|达拉斯|凤凰城|弗吉尼亚|(?<![a-z])USA?(?![a-z])|united ?states|america))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
-台湾节点=NameRegex, FilterKey="^(?=.*((?i)台湾|台北|台中|新北|🇹🇼|(?<![a-z])TWN?(?![a-z])|taiwan))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
+台湾节点=NameRegex, FilterKey="^(?=.*((?i)台湾|台灣|台北|臺北|台中|臺中|新北|彰化|高雄|🇹🇼|(?<![a-z])TWN?(?![a-z])|taiwan))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
 日本节点=NameRegex, FilterKey="^(?=.*((?i)日本|东京|大阪|🇯🇵|(?<![a-z])JPN?(?![a-z])|japan))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
 新加坡节点=NameRegex, FilterKey="^(?=.*((?i)新加坡|狮城|🇸🇬|(?<![a-z])SGP?(?![a-z])|singapore))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
-其他地区节点=NameRegex, FilterKey="^(?!.*((?i)香港|🇭🇰|(?<![a-z])HK[GT]?(?![a-z])|hong ?kong|美国|美西|美东|🇺🇸|🇺🇲|洛杉矶|圣何塞|圣荷西|旧金山|西雅图|芝加哥|纽约|硅谷|达拉斯|凤凰城|弗吉尼亚|(?<![a-z])USA?(?![a-z])|united ?states|america|台湾|台北|台中|新北|🇹🇼|(?<![a-z])TWN?(?![a-z])|taiwan|日本|东京|大阪|🇯🇵|(?<![a-z])JPN?(?![a-z])|japan|新加坡|狮城|🇸🇬|(?<![a-z])SGP?(?![a-z])|singapore|❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
+其他地区节点=NameRegex, FilterKey="^(?!.*((?i)香港|🇭🇰|(?<![a-z])HK[GT]?(?![a-z])|hong ?kong|美国|美西|美东|🇺🇸|🇺🇲|洛杉矶|圣何塞|圣荷西|旧金山|西雅图|芝加哥|纽约|硅谷|达拉斯|凤凰城|弗吉尼亚|(?<![a-z])USA?(?![a-z])|united ?states|america|台湾|台灣|台北|臺北|台中|臺中|新北|彰化|高雄|🇹🇼|(?<![a-z])TWN?(?![a-z])|taiwan|日本|东京|大阪|🇯🇵|(?<![a-z])JPN?(?![a-z])|japan|新加坡|狮城|🇸🇬|(?<![a-z])SGP?(?![a-z])|singapore|❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
 
 # 2. 各地区带 ⚡ 的自动选择节点
 香港自动节点=NameRegex, FilterKey="^(?=.*⚡)(?=.*((?i)香港|🇭🇰|(?<![a-z])HK[GT]?(?![a-z])|hong ?kong))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
 美国自动节点=NameRegex, FilterKey="^(?=.*⚡)(?=.*((?i)美国|美西|美东|🇺🇸|🇺🇲|洛杉矶|圣何塞|圣荷西|旧金山|西雅图|芝加哥|纽约|硅谷|达拉斯|凤凰城|弗吉尼亚|(?<![a-z])USA?(?![a-z])|united ?states|america))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
-台湾自动节点=NameRegex, FilterKey="^(?=.*⚡)(?=.*((?i)台湾|台北|台中|新北|🇹🇼|(?<![a-z])TWN?(?![a-z])|taiwan))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
+台湾自动节点=NameRegex, FilterKey="^(?=.*⚡)(?=.*((?i)台湾|台灣|台北|臺北|台中|臺中|新北|彰化|高雄|🇹🇼|(?<![a-z])TWN?(?![a-z])|taiwan))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
 日本自动节点=NameRegex, FilterKey="^(?=.*⚡)(?=.*((?i)日本|东京|大阪|🇯🇵|(?<![a-z])JPN?(?![a-z])|japan))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
 新加坡自动节点=NameRegex, FilterKey="^(?=.*⚡)(?=.*((?i)新加坡|狮城|🇸🇬|(?<![a-z])SGP?(?![a-z])|singapore))(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
-其他自动节点=NameRegex, FilterKey="^(?=.*⚡)(?!.*((?i)香港|🇭🇰|(?<![a-z])HK[GT]?(?![a-z])|hong ?kong|美国|美西|美东|🇺🇸|🇺🇲|洛杉矶|圣何塞|圣荷西|旧金山|西雅图|芝加哥|纽约|硅谷|达拉斯|凤凰城|弗吉尼亚|(?<![a-z])USA?(?![a-z])|united ?states|america|台湾|台北|台中|新北|🇹🇼|(?<![a-z])TWN?(?![a-z])|taiwan|日本|东京|大阪|🇯🇵|(?<![a-z])JPN?(?![a-z])|japan|新加坡|狮城|🇸🇬|(?<![a-z])SGP?(?![a-z])|singapore|❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
+其他自动节点=NameRegex, FilterKey="^(?=.*⚡)(?!.*((?i)香港|🇭🇰|(?<![a-z])HK[GT]?(?![a-z])|hong ?kong|美国|美西|美东|🇺🇸|🇺🇲|洛杉矶|圣何塞|圣荷西|旧金山|西雅图|芝加哥|纽约|硅谷|达拉斯|凤凰城|弗吉尼亚|(?<![a-z])USA?(?![a-z])|united ?states|america|台湾|台灣|台北|臺北|台中|臺中|新北|彰化|高雄|🇹🇼|(?<![a-z])TWN?(?![a-z])|taiwan|日本|东京|大阪|🇯🇵|(?<![a-z])JPN?(?![a-z])|japan|新加坡|狮城|🇸🇬|(?<![a-z])SGP?(?![a-z])|singapore|❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
 
 # 3. Meta 专属节点
 Meta节点=NameRegex, FilterKey="^(?=.*(?i)Meta)(?!.*((?i)❌|✖|⚠|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|剩余|公益|发布|DIZTNA|通路|登录|禁止|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|@|expire|http|\.com|traffic)).+$"
@@ -70,7 +71,7 @@ Meta节点=NameRegex, FilterKey="^(?=.*(?i)Meta)(?!.*((?i)❌|✖|⚠|群|返利
 默认代理=select, 自动选择, 手动选择, 香港, 日本, 美国, 新加坡, 台湾, 其他节点, 提示节点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
 
 # --- 2. 自动选择（首位放 香港-自动选择 兜底防德国抢跑 + 全部 ⚡ 节点） ---
-自动选择=url-test, 香港-自动选择, 自动测速节点, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=50, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+自动选择=url-test, 香港-自动选择, 自动测速节点, url=http://cp.cloudflare.com/generate_204, interval=300, tolerance=15, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
 
 # --- 3. 手动选择（全部节点，含 ❌ 提示节点） ---
 手动选择=select, 全球节点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Static.png
@@ -103,22 +104,30 @@ Spotify=select, 默认代理, 手动选择, 自动选择, 香港, 日本, 美国
 直连=select, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/China_Map.png
 
 # --- 6. 各地区自动选择组（置于末尾，仅含该地区带 ⚡ 的节点） ---
-香港-自动选择=url-test, 香港自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=50, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
-美国-自动选择=url-test, 美国自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=50, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
-台湾-自动选择=url-test, 台湾自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=50, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
-日本-自动选择=url-test, 日本自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=50, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
-新加坡-自动选择=url-test, 新加坡自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=50, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
-其他节点-自动选择=url-test, 其他自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=50, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+香港-自动选择=url-test, 香港自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=10, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+美国-自动选择=url-test, 美国自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=15, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+台湾-自动选择=url-test, 台湾自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=15, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+日本-自动选择=url-test, 日本自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=15, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+新加坡-自动选择=url-test, 新加坡自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=15, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+其他节点-自动选择=url-test, 其他自动节点, url=http://cp.cloudflare.com/generate_204, interval=360, tolerance=15, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
 
 [Rule]
-# 1. 局域网和保留地址直连（IP 直连请求；局域网域名由 LAN_SPLITTER 处理）
-# 飞牛 NAS 192.168.5.5 已包含在 192.168.0.0/16 内（同时也在 bypass-tun 中），无需单独规则。
+# 1. 局域网和保留地址直连（含 IPv4 与 IPv6 私网/链路本地，防止飞牛 NAS fd00::5 等本地 IPv6 被下方 QUIC 规则拦截）
 IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
 IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
 IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
 IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
 IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+IP-CIDR6,::1/128,DIRECT,no-resolve
+IP-CIDR6,fc00::/7,DIRECT,no-resolve
+IP-CIDR6,fe80::/10,DIRECT,no-resolve
+IP-CIDR6,ff00::/8,DIRECT,no-resolve
+
+# 1.5 屏蔽哔哩哔哩 PCDN（开启双栈后，通过规则层同时阻断 IPv4 A 记录与家庭宽带 IPv6 AAAA PCDN 连接）
+DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
+DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
+DOMAIN-SUFFIX,edge.mountaintoys.cn,REJECT
 
 # 2. 国内服务直连例外
 DOMAIN,fsend.cn,直连
