@@ -25,8 +25,8 @@ real-ip=localhost,*.lan,*.local,*.home.arpa,captive.apple.com,*.msftconnecttest.
 skip-proxy=localhost,*.lan,*.local,*.home.arpa,captive.apple.com,127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,169.254.0.0/16
 bypass-tun=10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.168.0.0/16,224.0.0.0/4,255.255.255.255/32
 
-# ZTE-5G 使用全局直连，交给 OpenWrt 处理。其他 Wi-Fi 和蜂窝网络自动恢复规则模式。
-ssid-trigger="ZTE-5G":DIRECT,"cellular":RULE,"default":RULE
+# 所有网络保持规则模式。在 ZTE-5G 上由 SSID 策略组将放行的流量直连交给 OpenWrt。
+ssid-trigger="ZTE-5G":RULE,"cellular":RULE,"default":RULE
 test-timeout=5
 internet-test-url=https://connectivitycheck.platform.hicloud.com/generate_204
 proxy-test-url=https://cp.cloudflare.com/generate_204
@@ -50,50 +50,79 @@ resource-parser=https://raw.githubusercontent.com/sub-store-org/Sub-Store/releas
 美国线路=NameRegex, FilterKey="(?i)^(?=.*(?:美国|美國|美西|美东|美東|洛杉矶|洛杉磯|硅谷|圣何塞|圣荷西|旧金山|西雅图|达拉斯|芝加哥|纽约|弗吉尼亚|🇺🇸|united[ _-]?states|los[ _-]?angeles|san[ _-]?jose|san[ _-]?francisco|seattle|new[ _-]?york|(?<![a-z])(?:US|USA|LAX|SFO|SEA|SJC|IAD|JFK|ORD|DFW)(?![a-z])))(?!.*(?:❌|✖|⛔|⚠|剩余|已用|流量[:：]|流量用尽|流量耗尽|总流量|到期|过期|流量重置|剩餘|套餐|官网|官網|客服|公告|通知|订阅|訂閱|联系|工单|邀请码|返利|不可用|已失效|已停用|禁止使用|回国|回國|国内直连|https?:|www\.|expire|remaining|traffic|bandwidth|reset date|quota)).+$"
 
 [Proxy Group]
-# 线路选择。地区组只列本地区的节点，不自行匹配服务。
-默认代理=select, 自动优选, 手动选点, 香港, 台湾, 日本, 新加坡, 美国, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
+# 线路选择。各地区组首项为区内自动选择，后面可手选单个节点。
+默认代理=select, 自动优选, 手动选择, 香港, 台湾, 日本, 新加坡, 美国, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png
 自动优选=url-test, 全部线路, interval=600, tolerance=60, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
-手动选点=select, 全部线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Static.png
-香港=select, 香港线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
-台湾=select, 台湾线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
-日本=select, 日本线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
-新加坡=select, 新加坡线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
-美国=select, 美国线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
+手动选择=select, 全部线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Static.png
+香港=select, 香港-自动选择, 香港线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png
+台湾=select, 台湾-自动选择, 台湾线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png
+日本=select, 日本-自动选择, 日本线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png
+新加坡=select, 新加坡-自动选择, 新加坡线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
+美国=select, 美国-自动选择, 美国线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
 
-# 这四组可直接选单条线路。候选按顺序展示，失效时手动更换。
+# 这四组保留独立手选节点，也可选择地区组并跟随该组的自动或手动选点。
 # ChatGPT、Claude、Gemini、NotebookLM、Copilot、Grok、Meta AI、Perplexity 等。
-AI服务=select, 美国线路, 日本线路, 新加坡线路, 台湾线路, 手动选点, 默认代理, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png
+AI服务=select, 美国线路, 日本线路, 新加坡线路, 台湾线路, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, 默认代理, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png
 # 交易所、钱包、链上工具和行情网站。
-数字资产=select, 台湾线路, 日本线路, 新加坡线路, 手动选点, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Cryptocurrency.png
+数字资产=select, 台湾线路, 日本线路, 新加坡线路, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Cryptocurrency.png
 # 券商、TradingView、Wise、PayPal 等。
-金融账户=select, 台湾线路, 日本线路, 新加坡线路, 手动选点, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/PayPal.png
+金融账户=select, 台湾线路, 日本线路, 新加坡线路, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/PayPal.png
 # TikTok、TikTok CDN 和 CapCut。
-TikTok=select, 日本线路, 新加坡线路, 美国线路, 手动选点, 默认代理, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
+TikTok=select, 日本线路, 新加坡线路, 美国线路, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, 默认代理, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
 
 # 谷歌通用服务与独立媒体组。YouTube Music 跟随 YouTube。
-谷歌服务=select, 默认代理, AI服务, 美国, 日本, 台湾, 新加坡, 香港, 手动选点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
-YouTube=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
-Spotify=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png
+谷歌服务=select, 默认代理, AI服务, 美国, 日本, 台湾, 新加坡, 香港, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
+YouTube=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png
+Spotify=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png
 # Netflix、Disney+、HBO / Max、Twitch、BBC、Niconico。
-影音娱乐=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png
+影音娱乐=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png
 # Emby 官方域名跟随影音娱乐，可改直连。自建站可按主机名补充规则。
-Emby=select, 影音娱乐, DIRECT, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Emby.png
+Emby=select, 影音娱乐, DIRECT, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Emby.png
 
 # 聊天、社交和论坛。即时通讯包括 Discord、WhatsApp 和 Messenger。
-Telegram=select, 默认代理, 新加坡, 香港, 日本, 台湾, 美国, 手动选点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
-即时通讯=select, 默认代理, 新加坡, 香港, 日本, 台湾, 美国, 手动选点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png
+Telegram=select, 默认代理, 新加坡, 香港, 日本, 台湾, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
+即时通讯=select, 默认代理, 新加坡, 香港, 日本, 台湾, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png
 # Facebook、Instagram、Threads、X、Reddit。
-社交平台=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Facebook.png
-NodeSeek=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Server.png
+社交平台=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Facebook.png
+NodeSeek=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Server.png
 
 # 开发工具含 GitHub、GitLab、Docker、npm、PyPI、Trae 和 MarsCode。
-开发工具=select, 默认代理, 美国, 日本, 新加坡, 香港, 台湾, 手动选点, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png
+开发工具=select, 默认代理, 美国, 日本, 新加坡, 香港, 台湾, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png
 # Steam 和 Epic 商店。国内游戏下载另有直连规则。
-游戏平台=select, 默认代理, 香港, 日本, 台湾, 新加坡, 美国, 手动选点, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png
+游戏平台=select, 默认代理, 香港, 日本, 台湾, 新加坡, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png
 # Apple 和 Microsoft 常规服务首选直连，推送及指定更新域名固定直连。
-苹果服务=select, DIRECT, 默认代理, 香港, 台湾, 日本, 美国, 新加坡, 手动选点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
-微软服务=select, DIRECT, 默认代理, 香港, 台湾, 日本, 美国, 新加坡, 手动选点, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
-漏网之鱼=select, 默认代理, 手动选点, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Stack.png
+苹果服务=select, DIRECT, 默认代理, 香港, 台湾, 日本, 美国, 新加坡, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png
+微软服务=select, DIRECT, 默认代理, 香港, 台湾, 日本, 美国, 新加坡, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png
+漏网之鱼=select, 默认代理, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Stack.png
+
+# 地区自动选择仅测试本区线路。间隔 300 秒，容差 20 毫秒。
+香港-自动选择=url-test, 香港线路, url=https://cp.cloudflare.com/generate_204, interval=300, tolerance=20, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+台湾-自动选择=url-test, 台湾线路, url=https://cp.cloudflare.com/generate_204, interval=300, tolerance=20, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+日本-自动选择=url-test, 日本线路, url=https://cp.cloudflare.com/generate_204, interval=300, tolerance=20, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+新加坡-自动选择=url-test, 新加坡线路, url=https://cp.cloudflare.com/generate_204, interval=300, tolerance=20, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+美国-自动选择=url-test, 美国线路, url=https://cp.cloudflare.com/generate_204, interval=300, tolerance=20, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png
+
+# 网络切换。各项规则先正常匹配，再按 Wi-Fi 选择出口。以下 SSID 组无需手动操作。
+# ZTE-5G 使用 DIRECT。其他 Wi-Fi 和蜂窝网络沿用同名业务组的选择。
+SSID-AI服务=ssid, default=AI服务, cellular=AI服务, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-数字资产=ssid, default=数字资产, cellular=数字资产, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-金融账户=ssid, default=金融账户, cellular=金融账户, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-TikTok=ssid, default=TikTok, cellular=TikTok, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-谷歌服务=ssid, default=谷歌服务, cellular=谷歌服务, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-YouTube=ssid, default=YouTube, cellular=YouTube, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-Spotify=ssid, default=Spotify, cellular=Spotify, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-影音娱乐=ssid, default=影音娱乐, cellular=影音娱乐, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-Emby=ssid, default=Emby, cellular=Emby, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-Telegram=ssid, default=Telegram, cellular=Telegram, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-即时通讯=ssid, default=即时通讯, cellular=即时通讯, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-社交平台=ssid, default=社交平台, cellular=社交平台, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-NodeSeek=ssid, default=NodeSeek, cellular=NodeSeek, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-开发工具=ssid, default=开发工具, cellular=开发工具, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-游戏平台=ssid, default=游戏平台, cellular=游戏平台, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-苹果服务=ssid, default=苹果服务, cellular=苹果服务, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-微软服务=ssid, default=微软服务, cellular=微软服务, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-漏网之鱼=ssid, default=漏网之鱼, cellular=漏网之鱼, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
+SSID-默认代理=ssid, default=默认代理, cellular=默认代理, "ZTE-5G"=DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/SSID.png
 
 [Rule]
 # 内网、回环和系统联网检测。IP 规则不为域名额外触发 DNS 查询。
@@ -135,205 +164,205 @@ DOMAIN-SUFFIX,steamcontent.com,DIRECT
 DOMAIN-SUFFIX,download.epicgames.com,DIRECT
 
 # AI 使用服务专属域名，共享登录、验证码、支付和统计域名不统一交给 AI。
-DOMAIN-SUFFIX,openai.com,AI服务
-DOMAIN-SUFFIX,chatgpt.com,AI服务
-DOMAIN-SUFFIX,oaiusercontent.com,AI服务
-DOMAIN-SUFFIX,oaistatic.com,AI服务
-DOMAIN-SUFFIX,chatgpt.livekit.cloud,AI服务
-DOMAIN,openai-api.arkoselabs.com,AI服务
-DOMAIN,openai.auth0.com,AI服务
-DOMAIN-SUFFIX,anthropic.com,AI服务
-DOMAIN-SUFFIX,claude.ai,AI服务
-DOMAIN-SUFFIX,claude.com,AI服务
-DOMAIN-SUFFIX,claudeusercontent.com,AI服务
-DOMAIN-SUFFIX,claudemcpclient.com,AI服务
-DOMAIN-SUFFIX,claudemcpcontent.com,AI服务
-DOMAIN-SUFFIX,clau.de,AI服务
-DOMAIN,anthropic.auth0.com,AI服务
-DOMAIN,anthropic.com.cdn.cloudflare.net,AI服务
-DOMAIN-SUFFIX,gemini.google.com,AI服务
-DOMAIN,aistudio.google.com,AI服务
-DOMAIN,generativelanguage.googleapis.com,AI服务
-DOMAIN,notebooklm.google.com,AI服务
-DOMAIN,notebooklm.google,AI服务
-DOMAIN,notebooklm-pa.googleapis.com,AI服务
-DOMAIN-SUFFIX,copilot.microsoft.com,AI服务
-DOMAIN-SUFFIX,githubcopilot.com,AI服务
-DOMAIN,copilot-proxy.githubusercontent.com,AI服务
-DOMAIN-SUFFIX,perplexity.ai,AI服务
-DOMAIN-SUFFIX,grok.com,AI服务
-DOMAIN-SUFFIX,grok.x.com,AI服务
-DOMAIN-SUFFIX,x.ai,AI服务
-DOMAIN-SUFFIX,poe.com,AI服务
-DOMAIN-SUFFIX,character.ai,AI服务
-DOMAIN-SUFFIX,meta.ai,AI服务
-DOMAIN-SUFFIX,metaaiusercontent.com,AI服务
-IP-ASN,399358,AI服务,no-resolve
+DOMAIN-SUFFIX,openai.com,SSID-AI服务
+DOMAIN-SUFFIX,chatgpt.com,SSID-AI服务
+DOMAIN-SUFFIX,oaiusercontent.com,SSID-AI服务
+DOMAIN-SUFFIX,oaistatic.com,SSID-AI服务
+DOMAIN-SUFFIX,chatgpt.livekit.cloud,SSID-AI服务
+DOMAIN,openai-api.arkoselabs.com,SSID-AI服务
+DOMAIN,openai.auth0.com,SSID-AI服务
+DOMAIN-SUFFIX,anthropic.com,SSID-AI服务
+DOMAIN-SUFFIX,claude.ai,SSID-AI服务
+DOMAIN-SUFFIX,claude.com,SSID-AI服务
+DOMAIN-SUFFIX,claudeusercontent.com,SSID-AI服务
+DOMAIN-SUFFIX,claudemcpclient.com,SSID-AI服务
+DOMAIN-SUFFIX,claudemcpcontent.com,SSID-AI服务
+DOMAIN-SUFFIX,clau.de,SSID-AI服务
+DOMAIN,anthropic.auth0.com,SSID-AI服务
+DOMAIN,anthropic.com.cdn.cloudflare.net,SSID-AI服务
+DOMAIN-SUFFIX,gemini.google.com,SSID-AI服务
+DOMAIN,aistudio.google.com,SSID-AI服务
+DOMAIN,generativelanguage.googleapis.com,SSID-AI服务
+DOMAIN,notebooklm.google.com,SSID-AI服务
+DOMAIN,notebooklm.google,SSID-AI服务
+DOMAIN,notebooklm-pa.googleapis.com,SSID-AI服务
+DOMAIN-SUFFIX,copilot.microsoft.com,SSID-AI服务
+DOMAIN-SUFFIX,githubcopilot.com,SSID-AI服务
+DOMAIN,copilot-proxy.githubusercontent.com,SSID-AI服务
+DOMAIN-SUFFIX,perplexity.ai,SSID-AI服务
+DOMAIN-SUFFIX,grok.com,SSID-AI服务
+DOMAIN-SUFFIX,grok.x.com,SSID-AI服务
+DOMAIN-SUFFIX,x.ai,SSID-AI服务
+DOMAIN-SUFFIX,poe.com,SSID-AI服务
+DOMAIN-SUFFIX,character.ai,SSID-AI服务
+DOMAIN-SUFFIX,meta.ai,SSID-AI服务
+DOMAIN-SUFFIX,metaaiusercontent.com,SSID-AI服务
+IP-ASN,399358,SSID-AI服务,no-resolve
 
 # YouTube 接口及 Google Play 的明确例外
-DOMAIN,youtubei.googleapis.com,YouTube
-DOMAIN,youtube.googleapis.com,YouTube
-DOMAIN,services.googleapis.cn,谷歌服务
-DOMAIN-SUFFIX,xn--ngstr-lra8j.com,谷歌服务
+DOMAIN,youtubei.googleapis.com,SSID-YouTube
+DOMAIN,youtube.googleapis.com,SSID-YouTube
+DOMAIN,services.googleapis.cn,SSID-谷歌服务
+DOMAIN-SUFFIX,xn--ngstr-lra8j.com,SSID-谷歌服务
 
 # 从 TikTok 的综合订阅中分离开发工具。Copilot 专用域名已在上方匹配。
-DOMAIN-SUFFIX,trae.ai,开发工具
-DOMAIN-SUFFIX,marscode.com,开发工具
-DOMAIN,trae-api-sg.mchost.guru,开发工具
-DOMAIN-SUFFIX,github.com,开发工具
-DOMAIN-SUFFIX,githubusercontent.com,开发工具
-DOMAIN-SUFFIX,gitlab.com,开发工具
-DOMAIN-SUFFIX,docker.com,开发工具
-DOMAIN-SUFFIX,docker.io,开发工具
-DOMAIN-SUFFIX,pypi.org,开发工具
-DOMAIN-SUFFIX,pythonhosted.org,开发工具
-DOMAIN-SUFFIX,npmjs.org,开发工具
-DOMAIN-SUFFIX,npmjs.com,开发工具
+DOMAIN-SUFFIX,trae.ai,SSID-开发工具
+DOMAIN-SUFFIX,marscode.com,SSID-开发工具
+DOMAIN,trae-api-sg.mchost.guru,SSID-开发工具
+DOMAIN-SUFFIX,github.com,SSID-开发工具
+DOMAIN-SUFFIX,githubusercontent.com,SSID-开发工具
+DOMAIN-SUFFIX,gitlab.com,SSID-开发工具
+DOMAIN-SUFFIX,docker.com,SSID-开发工具
+DOMAIN-SUFFIX,docker.io,SSID-开发工具
+DOMAIN-SUFFIX,pypi.org,SSID-开发工具
+DOMAIN-SUFFIX,pythonhosted.org,SSID-开发工具
+DOMAIN-SUFFIX,npmjs.org,SSID-开发工具
+DOMAIN-SUFFIX,npmjs.com,SSID-开发工具
 
 # 社交与即时通讯。保留广告拦截器对 Facebook 特定子域的优先级。
-DOMAIN,graph.facebook.com,社交平台
-DOMAIN-SUFFIX,threads.com,社交平台
-DOMAIN-SUFFIX,threads.net,社交平台
-DOMAIN-SUFFIX,meta.com,社交平台
+DOMAIN,graph.facebook.com,SSID-社交平台
+DOMAIN-SUFFIX,threads.com,SSID-社交平台
+DOMAIN-SUFFIX,threads.net,SSID-社交平台
+DOMAIN-SUFFIX,meta.com,SSID-社交平台
 
 # NodeSeek 社区与关联站点
-DOMAIN-SUFFIX,nodeseek.com,NodeSeek
-DOMAIN-SUFFIX,nodeseek.org,NodeSeek
-DOMAIN-SUFFIX,seek.li,NodeSeek
-DOMAIN-SUFFIX,nodeimage.com,NodeSeek
-DOMAIN-SUFFIX,nodequality.com,NodeSeek
+DOMAIN-SUFFIX,nodeseek.com,SSID-NodeSeek
+DOMAIN-SUFFIX,nodeseek.org,SSID-NodeSeek
+DOMAIN-SUFFIX,seek.li,SSID-NodeSeek
+DOMAIN-SUFFIX,nodeimage.com,SSID-NodeSeek
+DOMAIN-SUFFIX,nodequality.com,SSID-NodeSeek
 
-DOMAIN-SUFFIX,wa.me,即时通讯
-DOMAIN-SUFFIX,whatsapp.com,即时通讯
-DOMAIN-SUFFIX,whatsapp.net,即时通讯
-DOMAIN-SUFFIX,messenger.com,即时通讯
-DOMAIN-SUFFIX,fbmessenger.com,即时通讯
+DOMAIN-SUFFIX,wa.me,SSID-即时通讯
+DOMAIN-SUFFIX,whatsapp.com,SSID-即时通讯
+DOMAIN-SUFFIX,whatsapp.net,SSID-即时通讯
+DOMAIN-SUFFIX,messenger.com,SSID-即时通讯
+DOMAIN-SUFFIX,fbmessenger.com,SSID-即时通讯
 
 # 公网自建 Emby 服务可按实际主机名加一条精确规则，内网主机仍优先直连。
-# DOMAIN,media.example.com,Emby
-DOMAIN-SUFFIX,emby.media,Emby
-DOMAIN-SUFFIX,mb3admin.com,Emby
+# DOMAIN,media.example.com,SSID-Emby
+DOMAIN-SUFFIX,emby.media,SSID-Emby
+DOMAIN-SUFFIX,mb3admin.com,SSID-Emby
 
 # 数字资产。gemini.com 与谷歌的 gemini.google.com 分别处理。
-DOMAIN-SUFFIX,bybit.com,数字资产
-DOMAIN-SUFFIX,bycsi.com,数字资产
-DOMAIN-SUFFIX,bytick.com,数字资产
-DOMAIN-SUFFIX,byapis.com,数字资产
-DOMAIN-SUFFIX,bycbe.com,数字资产
-DOMAIN-SUFFIX,bymj.io,数字资产
-DOMAIN-SUFFIX,bybitglobal.com,数字资产
-DOMAIN-SUFFIX,bybit.biz,数字资产
-DOMAIN-SUFFIX,bybit-global.com,数字资产
-DOMAIN-SUFFIX,bybit.cloud,数字资产
-DOMAIN-SUFFIX,byapps.net,数字资产
-DOMAIN-SUFFIX,byabcde.com,数字资产
-DOMAIN-SUFFIX,binance.com,数字资产
-DOMAIN-SUFFIX,binanceapi.com,数字资产
-DOMAIN-SUFFIX,binancecnt.com,数字资产
-DOMAIN-SUFFIX,binancefuture.com,数字资产
-DOMAIN-SUFFIX,binance.info,数字资产
-DOMAIN-SUFFIX,binance.org,数字资产
-DOMAIN-SUFFIX,binance.vision,数字资产
-DOMAIN-SUFFIX,bnbchain.org,数字资产
-DOMAIN-SUFFIX,bnbstatic.com,数字资产
-DOMAIN-SUFFIX,saasexch.com,数字资产
-DOMAIN-SUFFIX,saasexch.cc,数字资产
-DOMAIN-SUFFIX,saasexch.io,数字资产
-DOMAIN-SUFFIX,okx.com,数字资产
-DOMAIN-SUFFIX,okx-dns.com,数字资产
-DOMAIN-SUFFIX,okx-dns1.com,数字资产
-DOMAIN-SUFFIX,okx-dns2.com,数字资产
-DOMAIN-SUFFIX,bitget.com,数字资产
-DOMAIN-SUFFIX,bitgetapp.com,数字资产
-DOMAIN-SUFFIX,gate.io,数字资产
-DOMAIN-SUFFIX,htx.com,数字资产
-DOMAIN-SUFFIX,kucoin.com,数字资产
-DOMAIN-SUFFIX,mexc.com,数字资产
-DOMAIN-SUFFIX,crypto.com,数字资产
-DOMAIN-SUFFIX,deribit.com,数字资产
-DOMAIN-SUFFIX,hyperliquid.xyz,数字资产
-DOMAIN-SUFFIX,polymarket.com,数字资产
-DOMAIN-SUFFIX,metamask.io,数字资产
-DOMAIN-SUFFIX,phantom.app,数字资产
-DOMAIN-SUFFIX,backpack.exchange,数字资产
-DOMAIN-SUFFIX,onekey.so,数字资产
-DOMAIN-SUFFIX,safepal.com,数字资产
-DOMAIN-SUFFIX,trustwallet.com,数字资产
-DOMAIN-SUFFIX,gemini.com,数字资产
-DOMAIN-SUFFIX,coinglass.com,数字资产
-DOMAIN-SUFFIX,dexscreener.com,数字资产
-DOMAIN-SUFFIX,gmgn.ai,数字资产
-DOMAIN-SUFFIX,byd3c3.com,数字资产
-DOMAIN-SUFFIX,bybdc6.com,数字资产
+DOMAIN-SUFFIX,bybit.com,SSID-数字资产
+DOMAIN-SUFFIX,bycsi.com,SSID-数字资产
+DOMAIN-SUFFIX,bytick.com,SSID-数字资产
+DOMAIN-SUFFIX,byapis.com,SSID-数字资产
+DOMAIN-SUFFIX,bycbe.com,SSID-数字资产
+DOMAIN-SUFFIX,bymj.io,SSID-数字资产
+DOMAIN-SUFFIX,bybitglobal.com,SSID-数字资产
+DOMAIN-SUFFIX,bybit.biz,SSID-数字资产
+DOMAIN-SUFFIX,bybit-global.com,SSID-数字资产
+DOMAIN-SUFFIX,bybit.cloud,SSID-数字资产
+DOMAIN-SUFFIX,byapps.net,SSID-数字资产
+DOMAIN-SUFFIX,byabcde.com,SSID-数字资产
+DOMAIN-SUFFIX,binance.com,SSID-数字资产
+DOMAIN-SUFFIX,binanceapi.com,SSID-数字资产
+DOMAIN-SUFFIX,binancecnt.com,SSID-数字资产
+DOMAIN-SUFFIX,binancefuture.com,SSID-数字资产
+DOMAIN-SUFFIX,binance.info,SSID-数字资产
+DOMAIN-SUFFIX,binance.org,SSID-数字资产
+DOMAIN-SUFFIX,binance.vision,SSID-数字资产
+DOMAIN-SUFFIX,bnbchain.org,SSID-数字资产
+DOMAIN-SUFFIX,bnbstatic.com,SSID-数字资产
+DOMAIN-SUFFIX,saasexch.com,SSID-数字资产
+DOMAIN-SUFFIX,saasexch.cc,SSID-数字资产
+DOMAIN-SUFFIX,saasexch.io,SSID-数字资产
+DOMAIN-SUFFIX,okx.com,SSID-数字资产
+DOMAIN-SUFFIX,okx-dns.com,SSID-数字资产
+DOMAIN-SUFFIX,okx-dns1.com,SSID-数字资产
+DOMAIN-SUFFIX,okx-dns2.com,SSID-数字资产
+DOMAIN-SUFFIX,bitget.com,SSID-数字资产
+DOMAIN-SUFFIX,bitgetapp.com,SSID-数字资产
+DOMAIN-SUFFIX,gate.io,SSID-数字资产
+DOMAIN-SUFFIX,htx.com,SSID-数字资产
+DOMAIN-SUFFIX,kucoin.com,SSID-数字资产
+DOMAIN-SUFFIX,mexc.com,SSID-数字资产
+DOMAIN-SUFFIX,crypto.com,SSID-数字资产
+DOMAIN-SUFFIX,deribit.com,SSID-数字资产
+DOMAIN-SUFFIX,hyperliquid.xyz,SSID-数字资产
+DOMAIN-SUFFIX,polymarket.com,SSID-数字资产
+DOMAIN-SUFFIX,metamask.io,SSID-数字资产
+DOMAIN-SUFFIX,phantom.app,SSID-数字资产
+DOMAIN-SUFFIX,backpack.exchange,SSID-数字资产
+DOMAIN-SUFFIX,onekey.so,SSID-数字资产
+DOMAIN-SUFFIX,safepal.com,SSID-数字资产
+DOMAIN-SUFFIX,trustwallet.com,SSID-数字资产
+DOMAIN-SUFFIX,gemini.com,SSID-数字资产
+DOMAIN-SUFFIX,coinglass.com,SSID-数字资产
+DOMAIN-SUFFIX,dexscreener.com,SSID-数字资产
+DOMAIN-SUFFIX,gmgn.ai,SSID-数字资产
+DOMAIN-SUFFIX,byd3c3.com,SSID-数字资产
+DOMAIN-SUFFIX,bybdc6.com,SSID-数字资产
 
 # 跨境支付、券商和证券行情。共享收银域名不统一切换出口。
-DOMAIN-SUFFIX,tradingview.com,金融账户
-DOMAIN-SUFFIX,redotpay.com,金融账户
-DOMAIN-SUFFIX,futunn.com,金融账户
-DOMAIN-SUFFIX,futuhk.com,金融账户
-DOMAIN-SUFFIX,moomoo.com,金融账户
-DOMAIN-SUFFIX,itiger.com,金融账户
-DOMAIN-SUFFIX,laohu8.com,金融账户
-DOMAIN-SUFFIX,longbridge.com,金融账户
-DOMAIN-SUFFIX,longbridgeapp.com,金融账户
-DOMAIN-SUFFIX,interactivebrokers.com,金融账户
-DOMAIN-SUFFIX,ibkr.com,金融账户
-DOMAIN-SUFFIX,schwab.com,金融账户
-DOMAIN-SUFFIX,firstrade.com,金融账户
-DOMAIN-SUFFIX,wise.com,金融账户
-DOMAIN-SUFFIX,paypal.com,金融账户
-DOMAIN-SUFFIX,paypalobjects.com,金融账户
+DOMAIN-SUFFIX,tradingview.com,SSID-金融账户
+DOMAIN-SUFFIX,redotpay.com,SSID-金融账户
+DOMAIN-SUFFIX,futunn.com,SSID-金融账户
+DOMAIN-SUFFIX,futuhk.com,SSID-金融账户
+DOMAIN-SUFFIX,moomoo.com,SSID-金融账户
+DOMAIN-SUFFIX,itiger.com,SSID-金融账户
+DOMAIN-SUFFIX,laohu8.com,SSID-金融账户
+DOMAIN-SUFFIX,longbridge.com,SSID-金融账户
+DOMAIN-SUFFIX,longbridgeapp.com,SSID-金融账户
+DOMAIN-SUFFIX,interactivebrokers.com,SSID-金融账户
+DOMAIN-SUFFIX,ibkr.com,SSID-金融账户
+DOMAIN-SUFFIX,schwab.com,SSID-金融账户
+DOMAIN-SUFFIX,firstrade.com,SSID-金融账户
+DOMAIN-SUFFIX,wise.com,SSID-金融账户
+DOMAIN-SUFFIX,paypal.com,SSID-金融账户
+DOMAIN-SUFFIX,paypalobjects.com,SSID-金融账户
 
 # Apple 常用域名。客户端特征和 IP 使用订阅补充。
-DOMAIN-SUFFIX,apple.com,苹果服务
-DOMAIN-SUFFIX,icloud.com,苹果服务
-DOMAIN-SUFFIX,apple.co,苹果服务
-DOMAIN-SUFFIX,apple.news,苹果服务
-DOMAIN-SUFFIX,apple-dns.net,苹果服务
-DOMAIN-SUFFIX,cdn-apple.com,苹果服务
-DOMAIN-SUFFIX,mzstatic.com,苹果服务
-DOMAIN-SUFFIX,icloud-content.com,苹果服务
-DOMAIN-SUFFIX,apple-cloudkit.com,苹果服务
-DOMAIN-SUFFIX,aaplimg.com,苹果服务
-DOMAIN-SUFFIX,me.com,苹果服务
-DOMAIN-SUFFIX,mac.com,苹果服务
-DOMAIN-SUFFIX,applemusic.com,苹果服务
-DOMAIN-SUFFIX,itunes.com,苹果服务
+DOMAIN-SUFFIX,apple.com,SSID-苹果服务
+DOMAIN-SUFFIX,icloud.com,SSID-苹果服务
+DOMAIN-SUFFIX,apple.co,SSID-苹果服务
+DOMAIN-SUFFIX,apple.news,SSID-苹果服务
+DOMAIN-SUFFIX,apple-dns.net,SSID-苹果服务
+DOMAIN-SUFFIX,cdn-apple.com,SSID-苹果服务
+DOMAIN-SUFFIX,mzstatic.com,SSID-苹果服务
+DOMAIN-SUFFIX,icloud-content.com,SSID-苹果服务
+DOMAIN-SUFFIX,apple-cloudkit.com,SSID-苹果服务
+DOMAIN-SUFFIX,aaplimg.com,SSID-苹果服务
+DOMAIN-SUFFIX,me.com,SSID-苹果服务
+DOMAIN-SUFFIX,mac.com,SSID-苹果服务
+DOMAIN-SUFFIX,applemusic.com,SSID-苹果服务
+DOMAIN-SUFFIX,itunes.com,SSID-苹果服务
 
 # 本地、插件和订阅都未命中时再使用
-FINAL,漏网之鱼
+FINAL,SSID-漏网之鱼
 
 [Remote Rule]
 # 应用级订阅放在 Google、Microsoft 和大陆兜底规则前。
-https://raw.githubusercontent.com/Loon0x00/LoonLiteRules/main/proxy/ChatGPT.list, policy=AI服务, tag=ChatGPT, enabled=true
-https://raw.githubusercontent.com/Loon0x00/LoonLiteRules/main/proxy/Gemini.list, policy=AI服务, tag=Gemini, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Cryptocurrency/Cryptocurrency.list, policy=数字资产, tag=Cryptocurrency, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/GitHub/GitHub.list, policy=开发工具, tag=GitHub, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list, policy=Telegram, tag=Telegram, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Discord/Discord.list, policy=即时通讯, tag=Discord, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Whatsapp/Whatsapp.list, policy=即时通讯, tag=Whatsapp, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Facebook/Facebook.list, policy=社交平台, tag=Facebook, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Instagram/Instagram.list, policy=社交平台, tag=Instagram, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Twitter/Twitter.list, policy=社交平台, tag=Twitter, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Reddit/Reddit.list, policy=社交平台, tag=Reddit, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TikTok/TikTok.list, policy=TikTok, tag=TikTok, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/YouTube/YouTube.list, policy=YouTube, tag=YouTube, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Netflix/Netflix.list, policy=影音娱乐, tag=Netflix, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Disney/Disney.list, policy=影音娱乐, tag=Disney, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/HBO/HBO.list, policy=影音娱乐, tag=HBO, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Twitch/Twitch.list, policy=影音娱乐, tag=Twitch, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Spotify/Spotify.list, policy=Spotify, tag=Spotify, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/BBC/BBC.list, policy=影音娱乐, tag=BBC, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Niconico/Niconico.list, policy=影音娱乐, tag=Niconico, enabled=true
+https://raw.githubusercontent.com/Loon0x00/LoonLiteRules/main/proxy/ChatGPT.list, policy=SSID-AI服务, tag=ChatGPT, enabled=true
+https://raw.githubusercontent.com/Loon0x00/LoonLiteRules/main/proxy/Gemini.list, policy=SSID-AI服务, tag=Gemini, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Cryptocurrency/Cryptocurrency.list, policy=SSID-数字资产, tag=Cryptocurrency, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/GitHub/GitHub.list, policy=SSID-开发工具, tag=GitHub, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list, policy=SSID-Telegram, tag=Telegram, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Discord/Discord.list, policy=SSID-即时通讯, tag=Discord, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Whatsapp/Whatsapp.list, policy=SSID-即时通讯, tag=Whatsapp, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Facebook/Facebook.list, policy=SSID-社交平台, tag=Facebook, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Instagram/Instagram.list, policy=SSID-社交平台, tag=Instagram, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Twitter/Twitter.list, policy=SSID-社交平台, tag=Twitter, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Reddit/Reddit.list, policy=SSID-社交平台, tag=Reddit, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TikTok/TikTok.list, policy=SSID-TikTok, tag=TikTok, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/YouTube/YouTube.list, policy=SSID-YouTube, tag=YouTube, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Netflix/Netflix.list, policy=SSID-影音娱乐, tag=Netflix, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Disney/Disney.list, policy=SSID-影音娱乐, tag=Disney, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/HBO/HBO.list, policy=SSID-影音娱乐, tag=HBO, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Twitch/Twitch.list, policy=SSID-影音娱乐, tag=Twitch, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Spotify/Spotify.list, policy=SSID-Spotify, tag=Spotify, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/BBC/BBC.list, policy=SSID-影音娱乐, tag=BBC, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Niconico/Niconico.list, policy=SSID-影音娱乐, tag=Niconico, enabled=true
 
 # 国内游戏下载先于商店及平台规则。
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Game/GameDownloadCN/GameDownloadCN.list, policy=DIRECT, tag=GameDownloadCN, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/SteamCN/SteamCN.list, policy=DIRECT, tag=SteamCN, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Steam/Steam.list, policy=游戏平台, tag=Steam, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Epic/Epic.list, policy=游戏平台, tag=Epic, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Google/Google.list, policy=谷歌服务, tag=Google, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Apple/Apple.list, policy=苹果服务, tag=Apple, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Microsoft/Microsoft.list, policy=微软服务, tag=Microsoft, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Steam/Steam.list, policy=SSID-游戏平台, tag=Steam, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Epic/Epic.list, policy=SSID-游戏平台, tag=Epic, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Google/Google.list, policy=SSID-谷歌服务, tag=Google, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Apple/Apple.list, policy=SSID-苹果服务, tag=Apple, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Microsoft/Microsoft.list, policy=SSID-微软服务, tag=Microsoft, enabled=true
 
 # 在专属规则之后判断大陆域名和 IP。
 https://raw.githubusercontent.com/Loon0x00/LoonLiteRules/main/direct/ChinaDomian.list, policy=DIRECT, tag=China Domains, enabled=true
@@ -361,9 +390,9 @@ https://hub.kelee.one/plugins/BlockAdvertisers.lpx, enabled=true
 # 字幕首选 zh-Hans，隐藏上传、Shorts、选段和调试均默认关闭。
 https://hub.kelee.one/plugins/YouTube_remove_ads.lpx, enabled=true
 # 04  哔哩哔哩去广告
-# PROXY 已映射到默认代理。到插件详情将「动态 · 最常访问」从 show 改为 auto。
+# PROXY 由 SSID-默认代理处理。到插件详情将「动态 · 最常访问」从 show 改为 auto。
 # 评论去广告和加载优化默认开，空降助手默认关，日志默认 off。
-https://hub.kelee.one/plugins/Bilibili_remove_ads.lpx, policy=默认代理, enabled=true
+https://hub.kelee.one/plugins/Bilibili_remove_ads.lpx, policy=SSID-默认代理, enabled=true
 # 05  Spotify去广告
 # 隐藏创建按钮默认关，Apple 接力默认开。已有设置若需改动，请重新登录 Spotify。
 https://hub.kelee.one/plugins/Spotify_remove_ads.lpx, enabled=true
