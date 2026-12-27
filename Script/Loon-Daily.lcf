@@ -62,13 +62,13 @@ resource-parser=https://raw.githubusercontent.com/sub-store-org/Sub-Store/releas
 
 # 以下四组可选默认代理、五个地区组、手动选择或直连。具体节点在地区组或「手动选择」中设置。
 # ChatGPT、Claude、Gemini、NotebookLM、Copilot、Grok、Meta AI、Perplexity 等。
-AI服务=select, 默认代理, 美国, 日本, 新加坡, 台湾, 香港, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png
+AI服务=select, 台湾, 默认代理, 美国, 日本, 新加坡, 香港, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png
 # 交易所、钱包、链上工具和行情网站。
-数字资产=select, 默认代理, 台湾, 日本, 新加坡, 香港, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Cryptocurrency.png
+数字资产=select, 台湾, 默认代理, 日本, 新加坡, 香港, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Cryptocurrency.png
 # 券商、TradingView、Wise、PayPal 等。
-金融账户=select, 默认代理, 台湾, 日本, 新加坡, 香港, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/PayPal.png
+金融账户=select, 台湾, 默认代理, 日本, 新加坡, 香港, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/PayPal.png
 # TikTok、TikTok CDN 和 CapCut。
-TikTok=select, 默认代理, 日本, 新加坡, 美国, 香港, 台湾, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
+TikTok=select, 日本, 默认代理, 新加坡, 美国, 香港, 台湾, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
 
 # 谷歌通用服务与独立媒体组。YouTube Music 跟随 YouTube。
 谷歌服务=select, 默认代理, AI服务, 美国, 日本, 台湾, 新加坡, 香港, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
@@ -76,14 +76,14 @@ YouTube=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动�
 Spotify=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Spotify.png
 # Netflix、Disney+、HBO / Max、Twitch、BBC、Niconico。
 影音娱乐=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ForeignMedia.png
-# Emby 官方域名跟随影音娱乐，可改直连。自建站可按主机名补充规则。
-Emby=select, 影音娱乐, DIRECT, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Emby.png
+# Emby 官方域名首选直连。自建站可按主机名补充规则。
+Emby=select, DIRECT, 影音娱乐, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Emby.png
 
 # 聊天、社交和论坛。即时通讯包括 Discord、WhatsApp 和 Messenger。
 Telegram=select, 默认代理, 新加坡, 香港, 日本, 台湾, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram.png
 即时通讯=select, 默认代理, 新加坡, 香港, 日本, 台湾, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png
 # Facebook、Instagram、Threads、X、Reddit。
-社交平台=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Facebook.png
+社交平台=select, 台湾, 默认代理, 香港, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Facebook.png
 NodeSeek=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Server.png
 
 # 开发工具含 GitHub、GitLab、Docker、npm、PyPI、Trae 和 MarsCode。
