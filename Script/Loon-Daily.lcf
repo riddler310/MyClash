@@ -1,0 +1,389 @@
+# Loon Daily · 12 项插件 · iOS
+# 使用规则模式，在「节点订阅」中添加或确认自己的订阅。无需再安装同名插件。
+# 首次使用请确认 AI服务、数字资产、金融账户及 TikTok 的选点。
+# Loon 3.5.1 (998) 及以上。请在 App 确认复写、脚本、MitM、MitM over HTTP/2 和 QUIC 回退保护。
+# 个人文件含证书和口令，请勿公开分享。
+
+[General]
+ip-mode=dual
+ipv6-vif=auto
+interface-mode=auto
+allow-wifi-access=false
+sni-sniffing=true
+disconnect-on-policy-change=false
+
+# 常规流量保留 QUIC 和语音通话能力。代理不支持 UDP 时不回落到直连。
+disable-stun=false
+udp-fallback-mode=REJECT
+domain-reject-mode=DNS
+dns-reject-mode=NXDOMAIN
+
+# 默认使用加密 DNS。局域网 DNS 见 [Host]。
+doh-server=https://dns.alidns.com/dns-query,https://doh.pub/dns-query
+hijack-dns=*:53
+real-ip=localhost,*.lan,*.local,*.home.arpa,captive.apple.com,*.msftconnecttest.com,*.msftncsi.com,localhost.ptlogin2.qq.com
+skip-proxy=localhost,*.lan,*.local,*.home.arpa,captive.apple.com,127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,169.254.0.0/16
+bypass-tun=10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.168.0.0/16,224.0.0.0/4,255.255.255.255/32
+
+# 默认在 Wi-Fi 和蜂窝网络上都用规则模式。若要在家完全交给 OpenWrt，去掉下一行和 [Host] 中对应行的 #。
+# ssid-trigger="ZTE-5G":DIRECT,"cellular":RULE,"default":RULE
+test-timeout=5
+internet-test-url=https://connectivitycheck.platform.hicloud.com/generate_204
+proxy-test-url=https://cp.cloudflare.com/generate_204
+geoip-url=https://gitlab.com/Loon0x00/loon_data/-/raw/main/geo/GeoLite2-Country.mmdb?inline=false
+ipasn-url=https://gitlab.com/Loon0x00/loon_data/-/raw/main/geo/GeoLite2-ASN.mmdb?inline=false
+# 非原生订阅如需转换，再在对应订阅中开启解析器。
+resource-parser=https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-parser.loon.min.js
+
+[Proxy]
+
+[Remote Proxy]
+# 在 Loon 的「节点订阅」中添加。
+
+[Remote Filter]
+# 不要求节点名带特定图标。排除公告、流量提示、明确标记不可用或回国的线路。
+全部线路=NameRegex, FilterKey="(?i)^(?!.*(?:❌|✖|⛔|⚠|剩余|已用|流量[:：]|流量用尽|流量耗尽|总流量|到期|过期|流量重置|剩餘|套餐|官网|官網|客服|公告|通知|订阅|訂閱|联系|工单|邀请码|返利|不可用|已失效|已停用|禁止使用|回国|回國|国内直连|https?:|www\.|expire|remaining|traffic|bandwidth|reset date|quota)).+$"
+香港线路=NameRegex, FilterKey="(?i)^(?=.*(?:香港|🇭🇰|港岛|九龍|九龙|hong[ _-]?kong|(?<![a-z])(?:HK|HKG|HKT)(?![a-z])))(?!.*(?:❌|✖|⛔|⚠|剩余|已用|流量[:：]|流量用尽|流量耗尽|总流量|到期|过期|流量重置|剩餘|套餐|官网|官網|客服|公告|通知|订阅|訂閱|联系|工单|邀请码|返利|不可用|已失效|已停用|禁止使用|回国|回國|国内直连|https?:|www\.|expire|remaining|traffic|bandwidth|reset date|quota)).+$"
+台湾线路=NameRegex, FilterKey="(?i)^(?=.*(?:台湾|台灣|臺灣|台北|臺北|台中|臺中|新北|高雄|🇹🇼|taiwan|taipei|(?<![a-z])(?:TW|TWN|TPE|KHH)(?![a-z])))(?!.*(?:❌|✖|⛔|⚠|剩余|已用|流量[:：]|流量用尽|流量耗尽|总流量|到期|过期|流量重置|剩餘|套餐|官网|官網|客服|公告|通知|订阅|訂閱|联系|工单|邀请码|返利|不可用|已失效|已停用|禁止使用|回国|回國|国内直连|https?:|www\.|expire|remaining|traffic|bandwidth|reset date|quota)).+$"
+日本线路=NameRegex, FilterKey="(?i)^(?=.*(?:日本|东京|東京|大阪|埼玉|名古屋|🇯🇵|japan|tokyo|osaka|(?<![a-z])(?:JP|JPN|NRT|KIX|HND)(?![a-z])))(?!.*(?:❌|✖|⛔|⚠|剩余|已用|流量[:：]|流量用尽|流量耗尽|总流量|到期|过期|流量重置|剩餘|套餐|官网|官網|客服|公告|通知|订阅|訂閱|联系|工单|邀请码|返利|不可用|已失效|已停用|禁止使用|回国|回國|国内直连|https?:|www\.|expire|remaining|traffic|bandwidth|reset date|quota)).+$"
+新加坡线路=NameRegex, FilterKey="(?i)^(?=.*(?:新加坡|狮城|獅城|🇸🇬|singapore|(?<![a-z])(?:SG|SGP|SIN)(?![a-z])))(?!.*(?:❌|✖|⛔|⚠|剩余|已用|流量[:：]|流量用尽|流量耗尽|总流量|到期|过期|流量重置|剩餘|套餐|官网|官網|客服|公告|通知|订阅|訂閱|联系|工单|邀请码|返利|不可用|已失效|已停用|禁止使用|回国|回國|国内直连|https?:|www\.|expire|remaining|traffic|bandwidth|reset date|quota)).+$"
+美国线路=NameRegex, FilterKey="(?i)^(?=.*(?:美国|美國|美西|美东|美東|洛杉矶|洛杉磯|硅谷|圣何塞|圣荷西|旧金山|西雅图|达拉斯|芝加哥|纽约|弗吉尼亚|🇺🇸|united[ _-]?states|los[ _-]?angeles|san[ _-]?jose|san[ _-]?francisco|seattle|new[ _-]?york|(?<![a-z])(?:US|USA|LAX|SFO|SEA|SJC|IAD|JFK|ORD|DFW)(?![a-z])))(?!.*(?:❌|✖|⛔|⚠|剩余|已用|流量[:：]|流量用尽|流量耗尽|总流量|到期|过期|流量重置|剩餘|套餐|官网|官網|客服|公告|通知|订阅|訂閱|联系|工单|邀请码|返利|不可用|已失效|已停用|禁止使用|回国|回國|国内直连|https?:|www\.|expire|remaining|traffic|bandwidth|reset date|quota)).+$"
+
+[Proxy Group]
+# 线路选择。地区组只列本地区的节点，不自行匹配服务。
+默认代理=select, 自动优选, 手动选点, 香港, 台湾, 日本, 新加坡, 美国, img-url=network.system
+自动优选=url-test, 全部线路, interval=600, tolerance=60, img-url=bolt.fill.system
+手动选点=select, 全部线路, img-url=hand.tap.fill.system
+香港=select, 香港线路
+台湾=select, 台湾线路
+日本=select, 日本线路
+新加坡=select, 新加坡线路
+美国=select, 美国线路
+
+# 这四组可直接选单条线路。候选按顺序展示，失效时手动更换。
+# ChatGPT、Claude、Gemini、NotebookLM、Copilot、Grok、Meta AI、Perplexity 等。
+AI服务=select, 美国线路, 日本线路, 新加坡线路, 台湾线路, 手动选点, 默认代理, img-url=sparkles.system
+# 交易所、钱包、链上工具和行情网站。
+数字资产=select, 台湾线路, 日本线路, 新加坡线路, 手动选点, DIRECT
+# 券商、TradingView、Wise、PayPal 等。
+金融账户=select, 台湾线路, 日本线路, 新加坡线路, 手动选点, DIRECT, img-url=creditcard.fill.system
+# TikTok、TikTok CDN 和 CapCut。
+TikTok=select, 日本线路, 新加坡线路, 美国线路, 手动选点, 默认代理, img-url=play.rectangle.fill.system
+
+# 谷歌通用服务与独立媒体组。YouTube Music 跟随 YouTube。
+谷歌服务=select, 默认代理, AI服务, 美国, 日本, 台湾, 新加坡, 香港, 手动选点
+YouTube=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点
+Spotify=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点, DIRECT
+# Netflix、Disney+、HBO / Max、Twitch、BBC、Niconico。
+影音娱乐=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点
+# Emby 官方域名跟随影音娱乐，可改直连。自建站可按主机名补充规则。
+Emby=select, 影音娱乐, DIRECT, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点
+
+# 聊天、社交和论坛。即时通讯包括 Discord、WhatsApp 和 Messenger。
+Telegram=select, 默认代理, 新加坡, 香港, 日本, 台湾, 美国, 手动选点
+即时通讯=select, 默认代理, 新加坡, 香港, 日本, 台湾, 美国, 手动选点
+# Facebook、Instagram、Threads、X、Reddit。
+社交平台=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点
+NodeSeek=select, 默认代理, 香港, 台湾, 日本, 新加坡, 美国, 手动选点
+
+# 开发工具含 GitHub、GitLab、Docker、npm、PyPI、Trae 和 MarsCode。
+开发工具=select, 默认代理, 美国, 日本, 新加坡, 香港, 台湾, 手动选点, DIRECT
+# Steam 和 Epic 商店。国内游戏下载另有直连规则。
+游戏平台=select, 默认代理, 香港, 日本, 台湾, 新加坡, 美国, 手动选点, DIRECT
+# Apple 和 Microsoft 常规服务首选直连，推送及指定更新域名固定直连。
+苹果服务=select, DIRECT, 默认代理, 香港, 台湾, 日本, 美国, 新加坡, 手动选点
+微软服务=select, DIRECT, 默认代理, 香港, 台湾, 日本, 美国, 新加坡, 手动选点
+漏网之鱼=select, 默认代理, 手动选点, DIRECT
+
+[Rule]
+# 内网、回环和系统联网检测。IP 规则不为域名额外触发 DNS 查询。
+DOMAIN,localhost,DIRECT
+DOMAIN-SUFFIX,lan,DIRECT
+DOMAIN-SUFFIX,local,DIRECT
+DOMAIN-SUFFIX,home.arpa,DIRECT
+DOMAIN,captive.apple.com,DIRECT
+DOMAIN,connectivitycheck.platform.hicloud.com,DIRECT
+DOMAIN-SUFFIX,msftconnecttest.com,DIRECT
+DOMAIN-SUFFIX,msftncsi.com,DIRECT
+IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+IP-CIDR6,::1/128,DIRECT,no-resolve
+IP-CIDR6,fc00::/7,DIRECT,no-resolve
+IP-CIDR6,fe80::/10,DIRECT,no-resolve
+IP-CIDR6,ff00::/8,DIRECT,no-resolve
+
+# 国内下载、通知和后台更新
+DOMAIN-SUFFIX,push.apple.com,DIRECT
+DOMAIN-SUFFIX,apple.com.cn,DIRECT
+DOMAIN-SUFFIX,icloud.com.cn,DIRECT
+DOMAIN-SUFFIX,apple.cn,DIRECT
+DOMAIN-SUFFIX,windowsupdate.com,DIRECT
+DOMAIN-SUFFIX,windowsupdate.microsoft.com,DIRECT
+DOMAIN-SUFFIX,delivery.mp.microsoft.com,DIRECT
+DOMAIN,download.microsoft.com,DIRECT
+DOMAIN-SUFFIX,office.com.cn,DIRECT
+DOMAIN-SUFFIX,azure.cn,DIRECT
+DOMAIN-SUFFIX,microsoft.cn,DIRECT
+DOMAIN-SUFFIX,microsoft.com.cn,DIRECT
+DOMAIN-SUFFIX,steamchina.com,DIRECT
+DOMAIN-SUFFIX,steamcontent.com,DIRECT
+DOMAIN-SUFFIX,download.epicgames.com,DIRECT
+
+# AI 使用服务专属域名，共享登录、验证码、支付和统计域名不统一交给 AI。
+DOMAIN-SUFFIX,openai.com,AI服务
+DOMAIN-SUFFIX,chatgpt.com,AI服务
+DOMAIN-SUFFIX,oaiusercontent.com,AI服务
+DOMAIN-SUFFIX,oaistatic.com,AI服务
+DOMAIN-SUFFIX,chatgpt.livekit.cloud,AI服务
+DOMAIN,openai-api.arkoselabs.com,AI服务
+DOMAIN,openai.auth0.com,AI服务
+DOMAIN-SUFFIX,anthropic.com,AI服务
+DOMAIN-SUFFIX,claude.ai,AI服务
+DOMAIN-SUFFIX,claude.com,AI服务
+DOMAIN-SUFFIX,claudeusercontent.com,AI服务
+DOMAIN-SUFFIX,claudemcpclient.com,AI服务
+DOMAIN-SUFFIX,claudemcpcontent.com,AI服务
+DOMAIN-SUFFIX,clau.de,AI服务
+DOMAIN,anthropic.auth0.com,AI服务
+DOMAIN,anthropic.com.cdn.cloudflare.net,AI服务
+DOMAIN-SUFFIX,gemini.google.com,AI服务
+DOMAIN,aistudio.google.com,AI服务
+DOMAIN,generativelanguage.googleapis.com,AI服务
+DOMAIN,notebooklm.google.com,AI服务
+DOMAIN,notebooklm.google,AI服务
+DOMAIN,notebooklm-pa.googleapis.com,AI服务
+DOMAIN-SUFFIX,copilot.microsoft.com,AI服务
+DOMAIN-SUFFIX,githubcopilot.com,AI服务
+DOMAIN,copilot-proxy.githubusercontent.com,AI服务
+DOMAIN-SUFFIX,perplexity.ai,AI服务
+DOMAIN-SUFFIX,grok.com,AI服务
+DOMAIN-SUFFIX,grok.x.com,AI服务
+DOMAIN-SUFFIX,x.ai,AI服务
+DOMAIN-SUFFIX,poe.com,AI服务
+DOMAIN-SUFFIX,character.ai,AI服务
+DOMAIN-SUFFIX,meta.ai,AI服务
+DOMAIN-SUFFIX,metaaiusercontent.com,AI服务
+IP-ASN,399358,AI服务,no-resolve
+
+# YouTube 接口及 Google Play 的明确例外
+DOMAIN,youtubei.googleapis.com,YouTube
+DOMAIN,youtube.googleapis.com,YouTube
+DOMAIN,services.googleapis.cn,谷歌服务
+DOMAIN-SUFFIX,xn--ngstr-lra8j.com,谷歌服务
+
+# 从 TikTok 的综合订阅中分离开发工具。Copilot 专用域名已在上方匹配。
+DOMAIN-SUFFIX,trae.ai,开发工具
+DOMAIN-SUFFIX,marscode.com,开发工具
+DOMAIN,trae-api-sg.mchost.guru,开发工具
+DOMAIN-SUFFIX,github.com,开发工具
+DOMAIN-SUFFIX,githubusercontent.com,开发工具
+DOMAIN-SUFFIX,gitlab.com,开发工具
+DOMAIN-SUFFIX,docker.com,开发工具
+DOMAIN-SUFFIX,docker.io,开发工具
+DOMAIN-SUFFIX,pypi.org,开发工具
+DOMAIN-SUFFIX,pythonhosted.org,开发工具
+DOMAIN-SUFFIX,npmjs.org,开发工具
+DOMAIN-SUFFIX,npmjs.com,开发工具
+
+# 社交与即时通讯。保留广告拦截器对 Facebook 特定子域的优先级。
+DOMAIN,graph.facebook.com,社交平台
+DOMAIN-SUFFIX,threads.com,社交平台
+DOMAIN-SUFFIX,threads.net,社交平台
+DOMAIN-SUFFIX,meta.com,社交平台
+
+# NodeSeek 社区与关联站点
+DOMAIN-SUFFIX,nodeseek.com,NodeSeek
+DOMAIN-SUFFIX,nodeseek.org,NodeSeek
+DOMAIN-SUFFIX,seek.li,NodeSeek
+DOMAIN-SUFFIX,nodeimage.com,NodeSeek
+DOMAIN-SUFFIX,nodequality.com,NodeSeek
+
+DOMAIN-SUFFIX,wa.me,即时通讯
+DOMAIN-SUFFIX,whatsapp.com,即时通讯
+DOMAIN-SUFFIX,whatsapp.net,即时通讯
+DOMAIN-SUFFIX,messenger.com,即时通讯
+DOMAIN-SUFFIX,fbmessenger.com,即时通讯
+
+# 公网自建 Emby 服务可按实际主机名加一条精确规则，内网主机仍优先直连。
+# DOMAIN,media.example.com,Emby
+DOMAIN-SUFFIX,emby.media,Emby
+DOMAIN-SUFFIX,mb3admin.com,Emby
+
+# 数字资产。gemini.com 与谷歌的 gemini.google.com 分别处理。
+DOMAIN-SUFFIX,bybit.com,数字资产
+DOMAIN-SUFFIX,bycsi.com,数字资产
+DOMAIN-SUFFIX,bytick.com,数字资产
+DOMAIN-SUFFIX,byapis.com,数字资产
+DOMAIN-SUFFIX,bycbe.com,数字资产
+DOMAIN-SUFFIX,bymj.io,数字资产
+DOMAIN-SUFFIX,bybitglobal.com,数字资产
+DOMAIN-SUFFIX,bybit.biz,数字资产
+DOMAIN-SUFFIX,bybit-global.com,数字资产
+DOMAIN-SUFFIX,bybit.cloud,数字资产
+DOMAIN-SUFFIX,byapps.net,数字资产
+DOMAIN-SUFFIX,byabcde.com,数字资产
+DOMAIN-SUFFIX,binance.com,数字资产
+DOMAIN-SUFFIX,binanceapi.com,数字资产
+DOMAIN-SUFFIX,binancecnt.com,数字资产
+DOMAIN-SUFFIX,binancefuture.com,数字资产
+DOMAIN-SUFFIX,binance.info,数字资产
+DOMAIN-SUFFIX,binance.org,数字资产
+DOMAIN-SUFFIX,binance.vision,数字资产
+DOMAIN-SUFFIX,bnbchain.org,数字资产
+DOMAIN-SUFFIX,bnbstatic.com,数字资产
+DOMAIN-SUFFIX,saasexch.com,数字资产
+DOMAIN-SUFFIX,saasexch.cc,数字资产
+DOMAIN-SUFFIX,saasexch.io,数字资产
+DOMAIN-SUFFIX,okx.com,数字资产
+DOMAIN-SUFFIX,okx-dns.com,数字资产
+DOMAIN-SUFFIX,okx-dns1.com,数字资产
+DOMAIN-SUFFIX,okx-dns2.com,数字资产
+DOMAIN-SUFFIX,bitget.com,数字资产
+DOMAIN-SUFFIX,bitgetapp.com,数字资产
+DOMAIN-SUFFIX,gate.io,数字资产
+DOMAIN-SUFFIX,htx.com,数字资产
+DOMAIN-SUFFIX,kucoin.com,数字资产
+DOMAIN-SUFFIX,mexc.com,数字资产
+DOMAIN-SUFFIX,crypto.com,数字资产
+DOMAIN-SUFFIX,deribit.com,数字资产
+DOMAIN-SUFFIX,hyperliquid.xyz,数字资产
+DOMAIN-SUFFIX,polymarket.com,数字资产
+DOMAIN-SUFFIX,metamask.io,数字资产
+DOMAIN-SUFFIX,phantom.app,数字资产
+DOMAIN-SUFFIX,backpack.exchange,数字资产
+DOMAIN-SUFFIX,onekey.so,数字资产
+DOMAIN-SUFFIX,safepal.com,数字资产
+DOMAIN-SUFFIX,trustwallet.com,数字资产
+DOMAIN-SUFFIX,gemini.com,数字资产
+DOMAIN-SUFFIX,coinglass.com,数字资产
+DOMAIN-SUFFIX,dexscreener.com,数字资产
+DOMAIN-SUFFIX,gmgn.ai,数字资产
+DOMAIN-SUFFIX,byd3c3.com,数字资产
+DOMAIN-SUFFIX,bybdc6.com,数字资产
+
+# 跨境支付、券商和证券行情。共享收银域名不统一切换出口。
+DOMAIN-SUFFIX,tradingview.com,金融账户
+DOMAIN-SUFFIX,redotpay.com,金融账户
+DOMAIN-SUFFIX,futunn.com,金融账户
+DOMAIN-SUFFIX,futuhk.com,金融账户
+DOMAIN-SUFFIX,moomoo.com,金融账户
+DOMAIN-SUFFIX,itiger.com,金融账户
+DOMAIN-SUFFIX,laohu8.com,金融账户
+DOMAIN-SUFFIX,longbridge.com,金融账户
+DOMAIN-SUFFIX,longbridgeapp.com,金融账户
+DOMAIN-SUFFIX,interactivebrokers.com,金融账户
+DOMAIN-SUFFIX,ibkr.com,金融账户
+DOMAIN-SUFFIX,schwab.com,金融账户
+DOMAIN-SUFFIX,firstrade.com,金融账户
+DOMAIN-SUFFIX,wise.com,金融账户
+DOMAIN-SUFFIX,paypal.com,金融账户
+DOMAIN-SUFFIX,paypalobjects.com,金融账户
+
+# Apple 常用域名。客户端特征和 IP 使用订阅补充。
+DOMAIN-SUFFIX,apple.com,苹果服务
+DOMAIN-SUFFIX,icloud.com,苹果服务
+DOMAIN-SUFFIX,apple.co,苹果服务
+DOMAIN-SUFFIX,apple.news,苹果服务
+DOMAIN-SUFFIX,apple-dns.net,苹果服务
+DOMAIN-SUFFIX,cdn-apple.com,苹果服务
+DOMAIN-SUFFIX,mzstatic.com,苹果服务
+DOMAIN-SUFFIX,icloud-content.com,苹果服务
+DOMAIN-SUFFIX,apple-cloudkit.com,苹果服务
+DOMAIN-SUFFIX,aaplimg.com,苹果服务
+DOMAIN-SUFFIX,me.com,苹果服务
+DOMAIN-SUFFIX,mac.com,苹果服务
+DOMAIN-SUFFIX,applemusic.com,苹果服务
+DOMAIN-SUFFIX,itunes.com,苹果服务
+
+# 本地、插件和订阅都未命中时再使用
+FINAL,漏网之鱼
+
+[Remote Rule]
+# 应用级订阅放在 Google、Microsoft 和大陆兜底规则前。
+https://raw.githubusercontent.com/Loon0x00/LoonLiteRules/main/proxy/ChatGPT.list, policy=AI服务, tag=ChatGPT, enabled=true
+https://raw.githubusercontent.com/Loon0x00/LoonLiteRules/main/proxy/Gemini.list, policy=AI服务, tag=Gemini, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Cryptocurrency/Cryptocurrency.list, policy=数字资产, tag=Cryptocurrency, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/GitHub/GitHub.list, policy=开发工具, tag=GitHub, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list, policy=Telegram, tag=Telegram, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Discord/Discord.list, policy=即时通讯, tag=Discord, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Whatsapp/Whatsapp.list, policy=即时通讯, tag=Whatsapp, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Facebook/Facebook.list, policy=社交平台, tag=Facebook, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Instagram/Instagram.list, policy=社交平台, tag=Instagram, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Twitter/Twitter.list, policy=社交平台, tag=Twitter, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Reddit/Reddit.list, policy=社交平台, tag=Reddit, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TikTok/TikTok.list, policy=TikTok, tag=TikTok, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/YouTube/YouTube.list, policy=YouTube, tag=YouTube, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Netflix/Netflix.list, policy=影音娱乐, tag=Netflix, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Disney/Disney.list, policy=影音娱乐, tag=Disney, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/HBO/HBO.list, policy=影音娱乐, tag=HBO, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Twitch/Twitch.list, policy=影音娱乐, tag=Twitch, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Spotify/Spotify.list, policy=Spotify, tag=Spotify, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/BBC/BBC.list, policy=影音娱乐, tag=BBC, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Niconico/Niconico.list, policy=影音娱乐, tag=Niconico, enabled=true
+
+# 国内游戏下载先于商店及平台规则。
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Game/GameDownloadCN/GameDownloadCN.list, policy=DIRECT, tag=GameDownloadCN, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/SteamCN/SteamCN.list, policy=DIRECT, tag=SteamCN, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Steam/Steam.list, policy=游戏平台, tag=Steam, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Epic/Epic.list, policy=游戏平台, tag=Epic, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Google/Google.list, policy=谷歌服务, tag=Google, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Apple/Apple.list, policy=苹果服务, tag=Apple, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Microsoft/Microsoft.list, policy=微软服务, tag=Microsoft, enabled=true
+
+# 在专属规则之后判断大陆域名和 IP。
+https://raw.githubusercontent.com/Loon0x00/LoonLiteRules/main/direct/ChinaDomian.list, policy=DIRECT, tag=China Domains, enabled=true
+https://raw.githubusercontent.com/Loon0x00/LoonLiteRules/main/direct/cn.list, policy=DIRECT, tag=GEOIP CN, enabled=true
+
+[Host]
+dns.alidns.com = 223.5.5.5
+doh.pub = 1.12.12.12
+*.lan = server:system
+*.home.arpa = server:system
+# 可选的家庭网络 DNS，配合 [General] 中的 ssid-trigger 使用。
+# ssid:ZTE-5G = server:192.168.5.1
+
+[Rewrite]
+
+[Script]
+
+[Plugin]
+# 保持以下顺序。参数说明记录插件当前默认值和需在详情中调整的选项。
+# 01  HTTPDNS拦截器
+https://hub.kelee.one/plugins/Block_HTTPDNS.lpx, enabled=true
+# 02  广告平台拦截器
+https://hub.kelee.one/plugins/BlockAdvertisers.lpx, enabled=true
+# 03  YouTube去广告
+# 字幕首选 zh-Hans，隐藏上传、Shorts、选段和调试均默认关闭。
+https://hub.kelee.one/plugins/YouTube_remove_ads.lpx, enabled=true
+# 04  哔哩哔哩去广告
+# PROXY 已映射到默认代理。到插件详情将「动态 · 最常访问」从 show 改为 auto。
+# 评论去广告和加载优化默认开，空降助手默认关，日志默认 off。
+https://hub.kelee.one/plugins/Bilibili_remove_ads.lpx, policy=默认代理, enabled=true
+# 05  Spotify去广告
+# 隐藏创建按钮默认关，Apple 接力默认开。已有设置若需改动，请重新登录 Spotify。
+https://hub.kelee.one/plugins/Spotify_remove_ads.lpx, enabled=true
+# 06  微信公众号去广告
+https://hub.kelee.one/plugins/Weixin_Official_Accounts_remove_ads.lpx, enabled=true
+# 07  高德地图去广告
+https://hub.kelee.one/plugins/Amap_remove_ads.lpx, enabled=true
+# 08  京东去广告
+https://hub.kelee.one/plugins/JD_remove_ads.lpx, enabled=true
+# 09  小红书去广告
+https://hub.kelee.one/plugins/RedPaper_remove_ads.lpx, enabled=true
+# 10  知乎去广告
+https://hub.kelee.one/plugins/Zhihu_remove_ads.lpx, enabled=true
+# 11  微博去广告
+https://hub.kelee.one/plugins/Weibo_remove_ads.lpx, enabled=true
+# 12  节点检测工具
+https://hub.kelee.one/plugins/Node_detection_tool.lpx, enabled=true
+
+[Mitm]
+hostname=
+ca-p12=MIIJgwIBAzCCCUkGCSqGSIb3DQEHAaCCCToEggk2MIIJMjCCA6MGCSqGSIb3DQEHAaCCA5QEggOQMIIDjDCCA4gGCyqGSIb3DQEMCgEDoIIDUDCCA0wGCiqGSIb3DQEJFgGgggM8BIIDODCCAzQwggIcoAMCAQICFQDFoJnHL9nmJIzyd/nPivxFVZ8oUTANBgkqhkiG9w0BAQsFADA7MQ0wCwYDVQQKEwRMb29uMSowKAYDVQQDEyFMT09OIENBKDIwMjYtMTAtMjEpIDE3OTI1MzYzMTYwNDkwHhcNMjYxMDIwMjI0NTE2WhcNMzExMDE5MjI0NTE2WjA7MQ0wCwYDVQQKEwRMb29uMSowKAYDVQQDEyFMT09OIENBKDIwMjYtMTAtMjEpIDE3OTI1MzYzMTYwNDkwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQChcEsqrr0aPzRkJyqAQRyUVRrqDuV1HBTk7Fn4B5wwWMN7Idz3tH1m+KW3ER5CM614aiqcDzfWgoKYQEE+5OkS39OSxdrXQSNaViUOOmKoIqosBkdGi6IfvDN5kR7AIRZ/hImCBqoASKF428jk2B9Cy5ncTr/aWJRFEPTviTKaw+Oa1ShBBYae5G17C6rLzud/IeZYKBGBYXBXYr+LoS+FpI6gzbk3Qp8j2RGY62r9INFO6vF1pZ+3NmZNTJ1GFgmv2ezRzDajUmfHKH0Ph5SuzUhjyrI+YV0uyGKfTpwg+EMmTnxivz53qctaxgqMOQG7Nf1DEEBS3aSdT+ieycNBAgMBAAGjLzAtMAwGA1UdEwQFMAMBAf8wHQYDVR0OBBYEFKSGU6VPP3GVlf8uxYSFoJt+uvRNMA0GCSqGSIb3DQEBCwUAA4IBAQBLE9TxJaCmtqDePeBq6o4fBL32MXrWyi4ZZB4RVa+r3F9plP7wZ4g/v9+Ag7d90DM59KeStftFZ0O4jZzNxDD/aNF+SFXfTy4tj7MOSxzM608nwQ+r22YqNGhEmya5VPQQVEKmpgJ8yPUeCskQGBSYAv5fNQ3kXeamnYPf1rWzqKCqBKqk68UXU02xVjLBbCdHoKnFI0MtqBIouVaQjOF9SeGllGDKhjua/naYaz5/cXUeEyGZptxF5t+FQjoRwotHWNmmtTyYgWVDN8YGahrwXQ+/+WOYnoFxArxzTmiFt3AEOmXMjxVlhNU2Kk15NNSYyUGeg5Vphylv3YXPvRwbMSUwIwYJKoZIhvcNAQkVMRYEFB1iLLhbVQ0PY0ACk21/MqoZhwenMIIFhwYJKoZIhvcNAQcBoIIFeASCBXQwggVwMIIFbAYLKoZIhvcNAQwKAQKgggU0MIIFMDBaBgkqhkiG9w0BBQ0wTTAsBgkqhkiG9w0BBQwwHwQIP7EjFC8bJCoCAggAAgEgMAwGCCqGSIb3DQIJBQAwHQYJYIZIAWUDBAEqBBCQn6ze3+j59KIIynJr3JwrBIIE0D4vHkExIkeqyfMGH8SQt0y3MEaqRBzquL3Z+Y5FEjZJdPvOZpkfEnjsLHLbDGS+7wGfd9wN/llaLEF8mnG64jgdbU/iICrCGWs9lESdYujl6CA+H5VbGpgwuG5pRX+ilvzGzG+lSI281x3I+9WPxskpZSXCuY5INfp4dYU2qAeECtNmGkiRWvJyEud9HdY5PZKeai1uwPRqKpwLgZUYKBBY5rI8O4kULiS6myRJUf1D9iEQOCsnsA2XQdp12KMktJrcDKpMmkqlsWY8JpZxvVvez7r5ag9PPjQgZlwIz/A/urkJyNUJsFQhB7PFD/KVQAyOMFpYI3U1GqOzndB1Xo102GCrs7bihwnHhaQbr7RFSwd913OSSj1iMVKvm8tmb1rlCwFpv2Uy4EvWVoX8OlSOS5YMHWtklYaDWEkhbg8dMVNzR49PH7bforRcZ5fHr8KbwJ1hp6W/BPOSpqDZOuNA3Bqz6W+7fFs4mVEXEVujKEGU/iLwt1xiEd9JeeYjbzPcEYrb8kVRhm3qRQwvWrG/onD0xOOyXkuoZVbkJZIbNJMkBifvU0WrXWY0+VWHpZ8jUrMNCoR8MRYciFPoWKcUdRvmbyuqqTwpxv07NRtOXFVc/r/GzBnL9TJyoAqDolrPxOrZIDM1ML/pde6BkNot05gmjZrJv028CQZEDYgKrihOjt1SoDHsa+852yKYRJlYa6EyK4U9c1kTWhlpFa+Ik51ppLQlWTTWDkOnMJe6Tn5ismHHbce1KyRJyTUqt0R1aP3GdQuss8XXnDItQGvck2Jp11IK3mwW0I6GWIK0g0/+yBWI52L8Q+NOvlN4oY/jdDvQow96CjJkimjClGtMw+ghdxE+D7KqY7BRIviHCb4uS9M9MY9QFqPlX/HJQ7/ZSsFa6IpVMLM/EY+maiSqqJ4CNQyZQak70vNOslKK0KGXP0EsL5dVqlhcEwFIA56hRLPZ3Msc1eesEK60a8xKZiHtOG+HdCzNFdql6iYJodMFbMpGmahisSkaJAElx/+0hNbC1rDbU+dDO7bFfvA+I3sHgLeOP8ZCBPvEFfw5PmH20A4jASofqRdpqKACdawJHjmW2zFOBGVBKxrepkEcjO9YkoI7lggxlS3uSEZtHliSCACBX9OpQ2PVqTAbzf+YqnndGFigtEMG9jvllHV3o3PbzFb6O7+nSqMe96muddv1gFQRmL6yj+/WNhkDSV+GOjxZkwW4owJjzVLeaf0nUIDjB/J97XvX71vtGIYC5NXs4Q73V6O5qwA+nYhGpVbBWKsABlvZYMBwQ8WKoNi3k3uZgrMZcWA5LT9CRUZz5G5I2rYVqVr6KtwNpP28zT6/uYdk+Azi/qPcMu1sdAGMGnQ2q+h01+0zkFS/P+swjlzJQt9N84OvDJ/FCJwxUNLnBuJk6vmraX/ToAOYeYiMy+43GzK3fS7gojzWFSqZ64ecqzGJVUkG407ao95fB25WAsfLafOWnfpjlmbmH9G3fKYgW0aPMXzrTnNZF2mzx7hVTeO4c58Zlkr5J4ohn3vcQoqePNPzxJO/4hpelynlVoTtCDvh3S/CPDBwrQNOrr/E95bsQjll4ZFAARiAmNINwQA45Yc7FbYd8fRe1Wj7WL6Zwyp9gKQc6GGTV1WoMSUwIwYJKoZIhvcNAQkVMRYEFB1iLLhbVQ0PY0ACk21/MqoZhwenMDEwITAJBgUrDgMCGgUABBQs9zbioLNzoENRW+HTqkbNsUqUUgQIaC63B5nz1uACAggA
+ca-passphrase=765D063D
+skip-server-cert-verify=false
