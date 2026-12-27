@@ -60,15 +60,15 @@ resource-parser=https://raw.githubusercontent.com/sub-store-org/Sub-Store/releas
 新加坡=select, 新加坡-自动选择, 新加坡线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png
 美国=select, 美国-自动选择, 美国线路, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png
 
-# 这四组保留独立手选节点，也可选择地区组并跟随该组的自动或手动选点。
+# 以下四组可选默认代理、五个地区组、手动选择或直连。具体节点在地区组或「手动选择」中设置。
 # ChatGPT、Claude、Gemini、NotebookLM、Copilot、Grok、Meta AI、Perplexity 等。
-AI服务=select, 美国线路, 日本线路, 新加坡线路, 台湾线路, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, 默认代理, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png
+AI服务=select, 默认代理, 美国, 日本, 新加坡, 台湾, 香港, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png
 # 交易所、钱包、链上工具和行情网站。
-数字资产=select, 台湾线路, 日本线路, 新加坡线路, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Cryptocurrency.png
+数字资产=select, 默认代理, 台湾, 日本, 新加坡, 香港, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Cryptocurrency.png
 # 券商、TradingView、Wise、PayPal 等。
-金融账户=select, 台湾线路, 日本线路, 新加坡线路, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/PayPal.png
+金融账户=select, 默认代理, 台湾, 日本, 新加坡, 香港, 美国, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/PayPal.png
 # TikTok、TikTok CDN 和 CapCut。
-TikTok=select, 日本线路, 新加坡线路, 美国线路, 香港, 台湾, 日本, 新加坡, 美国, 手动选择, 默认代理, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
+TikTok=select, 默认代理, 日本, 新加坡, 美国, 香港, 台湾, 手动选择, DIRECT, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png
 
 # 谷歌通用服务与独立媒体组。YouTube Music 跟随 YouTube。
 谷歌服务=select, 默认代理, AI服务, 美国, 日本, 台湾, 新加坡, 香港, 手动选择, img-url=https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png
